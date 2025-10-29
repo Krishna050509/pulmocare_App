@@ -1,0 +1,58 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.simats.pulmocare.pulmocare"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+
+    defaultConfig {
+        applicationId = "com.simats.pulmocare.pulmocare"
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    signingConfigs {
+        release {
+            // Path to your keystore file
+            storeFile file("C:/flutter_windows_3.24.3-stable/flutter/pulmocare/android/app/my-release-key.jks")
+            // Load passwords from environment variables; fallback to default values
+            storePassword System.getenv("MY_KEYSTORE_PASSWORD") ?: "123456"
+            keyAlias "my-key-alias"
+            keyPassword System.getenv("MY_KEY_PASSWORD") ?: "123456"
+        }
+    }
+
+    buildTypes {
+        release {
+            // Use the release signing config
+            signingConfig signingConfigs.release
+
+            // Enable shrinking and obfuscation
+            minifyEnabled true
+            shrinkResources true
+
+            // ProGuard configuration
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
